@@ -14,9 +14,6 @@ repos:
       - id: ruff
         args: [--fix]
       - id: ruff-format
-      - id: ruff
-        args: [--fix]
-      - id: ruff-format
   # The editor half's own checks, the ones CI's bundle job runs. `cd`, not
   # `pnpm --dir`: pnpm resolves the workspace from where it stands.
   - repo: local

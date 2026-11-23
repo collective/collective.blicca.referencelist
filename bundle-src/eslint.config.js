@@ -1,7 +1,7 @@
 /**
  * One rule: the words JSX shows, as text or as an attribute a user reads or
  * hears, come from the catalog in `locales/`. Schema words are not JSX:
- * `test/catalog.test.ts` checks those.
+ * `test/catalog.test.tsx` checks those.
  */
 import i18next from 'eslint-plugin-i18next';
 import tseslint from 'typescript-eslint';
