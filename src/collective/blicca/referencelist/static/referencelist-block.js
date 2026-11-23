@@ -1,4 +1,5 @@
 import { jsxs, jsx, Fragment } from "react/jsx-runtime";
+import { getI18n } from "react-i18next";
 import { getStyleFieldDefinitionsFromRegistry } from "@plone/helpers";
 import { useId, useState, useRef, useCallback } from "react";
 import config from "@plone/registry";
@@ -111,6 +112,25 @@ function titleOf(item) {
 function descriptionOf(item) {
   return asText$1(item.description);
 }
+const referencelist$1 = { "fieldset": { "default": "Standard", "styling": "Gestaltung" }, "field": { "headline": "Überschrift", "headline_tag": "Überschrifts-Tag", "variation": "Variante", "link_items": "Einträge verlinken", "link_items_hint": "Jeden Eintragstitel mit dem Eintrag verlinken.", "references": "Verweise", "references_hint": "Die aufzulistenden Inhalte, in dieser Reihenfolge.", "block_width": "Blockbreite", "background": "Hintergrund" }, "choice": { "variation_default": "Standard", "variation_summary": "Zusammenfassung", "variation_grid": "Raster", "headline_h2": "H2", "headline_h3": "H3" }, "note": { "no_references": "Noch keine Verweise. Wähle Inhalte in der Seitenleiste.", "missing": "„{{title}}“ existiert nicht mehr und wird nicht angezeigt.", "no_picker": "In diesem Editor ist keine Inhaltsauswahl registriert." } };
+const de = {
+  referencelist: referencelist$1
+};
+const referencelist = { "fieldset": { "default": "Default", "styling": "Styling" }, "field": { "headline": "Headline", "headline_tag": "Headline tag", "variation": "Variation", "link_items": "Link items", "link_items_hint": "Make each item title a link to the item.", "references": "References", "references_hint": "The content to list, in this order.", "block_width": "Block width", "background": "Background" }, "choice": { "variation_default": "Default", "variation_summary": "Summary", "variation_grid": "Grid", "headline_h2": "H2", "headline_h3": "H3" }, "note": { "no_references": "No references yet. Pick content in the sidebar.", "missing": "“{{title}}” no longer exists and is not shown.", "no_picker": "No content picker is registered in this editor." } };
+const en = {
+  referencelist
+};
+const locales = { de, en };
+function english(key) {
+  const found = key.split(".").reduce((node, part) => node?.[part], en);
+  return typeof found === "string" ? found : key;
+}
+const filledIn = (words, values) => words.replace(/\{\{(\w+)\}\}/g, (slot, name) => values[name] ?? slot);
+function translate(key, values = {}) {
+  const fallback = filledIn(english(key), values);
+  const options = { ...values, defaultValue: fallback, interpolation: { escapeValue: false } };
+  return getI18n()?.t(key, options) ?? fallback;
+}
 function ReferenceListView({ data = {}, isEditMode }) {
   const variation = variationOf(data);
   const cards = showsCards(data);
@@ -157,12 +177,8 @@ function ReferenceListEdit(props) {
   const { missing } = mergedItems(data);
   return /* @__PURE__ */ jsxs(Fragment, { children: [
     /* @__PURE__ */ jsx(ReferenceListView, { data, isEditMode: true }),
-    references.length === 0 ? /* @__PURE__ */ jsx("p", { className: "referencelist-notice", contentEditable: false, children: "No references yet. Pick content in the sidebar." }) : null,
-    missing.map((reference) => /* @__PURE__ */ jsxs("p", { className: "referencelist-notice", contentEditable: false, children: [
-      "“",
-      titleOf(reference),
-      "” no longer exists and is not shown."
-    ] }, reference["@id"]))
+    references.length === 0 ? /* @__PURE__ */ jsx("p", { className: "referencelist-notice", contentEditable: false, children: translate("referencelist.note.no_references") }) : null,
+    missing.map((reference) => /* @__PURE__ */ jsx("p", { className: "referencelist-notice", contentEditable: false, children: translate("referencelist.note.missing", { title: titleOf(reference) }) }, reference["@id"]))
   ] });
 }
 function ReferenceListIcon(props) {
@@ -189,14 +205,14 @@ function ReferenceListIcon(props) {
 }
 const REFERENCELIST_BLOCK_TYPE = "plone-collective.referencelist";
 const BACKGROUND_FIELD_NAME = "backgroundColor";
-const VARIATION_CHOICES = [
-  ["default", "Default"],
-  ["summary", "Summary"],
-  ["grid", "Grid"]
+const variationChoices = () => [
+  ["default", translate("referencelist.choice.variation_default")],
+  ["summary", translate("referencelist.choice.variation_summary")],
+  ["grid", translate("referencelist.choice.variation_grid")]
 ];
-const HEADLINE_TAG_CHOICES = [
-  ["h2", "H2"],
-  ["h3", "H3"]
+const headlineTagChoices = () => [
+  ["h2", translate("referencelist.choice.headline_h2")],
+  ["h3", translate("referencelist.choice.headline_h3")]
 ];
 function backgroundField(data) {
   const definitions = getStyleFieldDefinitionsFromRegistry(BACKGROUND_FIELD_NAME, {
@@ -207,7 +223,7 @@ function backgroundField(data) {
   const choices = definitions.filter((definition) => typeof definition?.name === "string").map((definition) => [definition.name, definition.label || definition.name]);
   if (!choices.length) return null;
   return {
-    title: "Background",
+    title: translate("referencelist.field.background"),
     choices,
     ...choices.some(([name]) => name === "none") ? { default: "none" } : {},
     styleField: true
@@ -222,43 +238,43 @@ function ReferenceListSchema({
     fieldsets: [
       {
         id: "default",
-        title: "Default",
+        title: translate("referencelist.fieldset.default"),
         fields: ["headline", "headlineTag", "variation", "linkItems", "references"]
       },
       {
         id: "styling",
-        title: "Styling",
+        title: translate("referencelist.fieldset.styling"),
         fields: ["blockWidth", ...background ? [BACKGROUND_FIELD_NAME] : []]
       }
     ],
     properties: {
-      headline: { title: "Headline" },
+      headline: { title: translate("referencelist.field.headline") },
       headlineTag: {
-        title: "Headline tag",
+        title: translate("referencelist.field.headline_tag"),
         widget: "referencelist_select",
-        choices: HEADLINE_TAG_CHOICES,
+        choices: headlineTagChoices(),
         default: "h2"
       },
       variation: {
-        title: "Variation",
+        title: translate("referencelist.field.variation"),
         widget: "referencelist_select",
-        choices: VARIATION_CHOICES,
+        choices: variationChoices(),
         default: "default"
       },
       linkItems: {
-        title: "Link items",
-        description: "Make each item title a link to the item.",
+        title: translate("referencelist.field.link_items"),
+        description: translate("referencelist.field.link_items_hint"),
         type: "boolean",
         // Not a storage guarantee: both renderers read an absent value as on.
         default: true
       },
       references: {
-        title: "References",
-        description: "The content to list, in this order.",
+        title: translate("referencelist.field.references"),
+        description: translate("referencelist.field.references_hint"),
         widget: "referencelist_references"
       },
       blockWidth: {
-        title: "Block width",
+        title: translate("referencelist.field.block_width"),
         widget: "width",
         default: "default",
         styleField: true
@@ -384,7 +400,7 @@ function ReferencesWidget(props) {
         state.generation
       ) : /* @__PURE__ */ jsxs(Fragment, { children: [
         /* @__PURE__ */ jsx("ol", { id: controlId, className: "m-0 list-inside p-0 text-sm text-quanta-iron", children: state.references.map((reference) => /* @__PURE__ */ jsx("li", { children: titleOf(reference) }, referenceKey(reference))) }),
-        /* @__PURE__ */ jsx("p", { className: "text-xs font-normal text-quanta-pigeon", children: "No content picker is registered in this editor." })
+        /* @__PURE__ */ jsx("p", { className: "text-xs font-normal text-quanta-pigeon", children: translate("referencelist.note.no_picker") })
       ] })
     }
   );
@@ -419,6 +435,7 @@ export {
   ReferenceListIcon,
   ReferenceListSchema,
   ReferenceListView,
-  install as default
+  install as default,
+  locales
 };
 //# sourceMappingURL=referencelist-block.js.map

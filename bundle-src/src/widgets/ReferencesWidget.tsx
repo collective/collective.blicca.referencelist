@@ -17,6 +17,7 @@
 import { useCallback, useRef, useState, type ComponentType } from 'react';
 import config from '@plone/registry';
 
+import { translate } from '../i18n';
 import {
   REFERENCE_ATTRS,
   referenceFrom,
@@ -123,7 +124,7 @@ export function ReferencesWidget(props: ReferencesWidgetProps) {
               ))}
             </ol>
             <p className="text-xs font-normal text-quanta-pigeon">
-              No content picker is registered in this editor.
+              {translate('referencelist.note.no_picker')}
             </p>
           </>
         )
