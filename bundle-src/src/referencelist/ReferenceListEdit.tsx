@@ -5,6 +5,7 @@
  * dropped. The notices live outside the block root and are not editable.
  */
 import { mergedItems, storedReferences, titleOf, type ReferenceListData } from './data';
+import { translate } from '../i18n';
 import ReferenceListView from './ReferenceListView';
 
 export type ReferenceListEditProps = {
@@ -20,12 +21,12 @@ export function ReferenceListEdit(props: ReferenceListEditProps) {
       <ReferenceListView data={data} isEditMode />
       {references.length === 0 ? (
         <p className="referencelist-notice" contentEditable={false}>
-          No references yet. Pick content in the sidebar.
+          {translate('referencelist.note.no_references')}
         </p>
       ) : null}
       {missing.map((reference) => (
         <p key={reference['@id']} className="referencelist-notice" contentEditable={false}>
-          “{titleOf(reference)}” no longer exists and is not shown.
+          {translate('referencelist.note.missing', { title: titleOf(reference) })}
         </p>
       ))}
     </>

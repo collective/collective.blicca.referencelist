@@ -1,0 +1,31 @@
+{
+  "referencelist": {
+    "fieldset": {
+      "default": "Standard",
+      "styling": "Gestaltung"
+    },
+    "field": {
+      "headline": "Überschrift",
+      "headline_tag": "Überschrifts-Tag",
+      "variation": "Variante",
+      "link_items": "Einträge verlinken",
+      "link_items_hint": "Jeden Eintragstitel mit dem Eintrag verlinken.",
+      "references": "Verweise",
+      "references_hint": "Die aufzulistenden Inhalte, in dieser Reihenfolge.",
+      "block_width": "Blockbreite",
+      "background": "Hintergrund"
+    },
+    "choice": {
+      "variation_default": "Standard",
+      "variation_summary": "Zusammenfassung",
+      "variation_grid": "Raster",
+      "headline_h2": "H2",
+      "headline_h3": "H3"
+    },
+    "note": {
+      "no_references": "Noch keine Verweise. Wähle Inhalte in der Seitenleiste.",
+      "missing": "„{{title}}“ existiert nicht mehr und wird nicht angezeigt.",
+      "no_picker": "In diesem Editor ist keine Inhaltsauswahl registriert."
+    }
+  }
+}

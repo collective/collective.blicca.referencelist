@@ -10,6 +10,9 @@ import ReferenceListSchema, { REFERENCELIST_BLOCK_TYPE } from './referencelist/s
 import { registerReferenceListWidgets } from './widgets';
 import './styles.css';
 
+// The editor merges these into its catalog (auroraeditor's contract §1.14).
+export { locales } from './i18n';
+
 /**
  * `title` and `description` are plain strings (block add-on contract §1);
  * an entry missing a well-formed `id` or `title` silently vanishes from the

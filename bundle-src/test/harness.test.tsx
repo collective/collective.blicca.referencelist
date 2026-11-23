@@ -134,6 +134,7 @@ describe('bundle hygiene', () => {
     'platejs',
     '@plone/registry',
     '@plone/helpers',
+    'react-i18next',
   ];
 
   it('imports only promised modules', () => {
@@ -142,7 +143,13 @@ describe('bundle hygiene', () => {
         [...source.matchAll(/(?:^|\n)\s*import[^'"\n]*["']([^"']+)["']/g)].map((m) => m[1]),
       ),
     ].sort();
-    expect(imported).toEqual(['@plone/helpers', '@plone/registry', 'react', 'react/jsx-runtime']);
+    expect(imported).toEqual([
+      '@plone/helpers',
+      '@plone/registry',
+      'react',
+      'react-i18next',
+      'react/jsx-runtime',
+    ]);
     for (const specifier of imported) expect(PROMISED).toContain(specifier);
   });
 

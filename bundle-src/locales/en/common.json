@@ -1,0 +1,31 @@
+{
+  "referencelist": {
+    "fieldset": {
+      "default": "Default",
+      "styling": "Styling"
+    },
+    "field": {
+      "headline": "Headline",
+      "headline_tag": "Headline tag",
+      "variation": "Variation",
+      "link_items": "Link items",
+      "link_items_hint": "Make each item title a link to the item.",
+      "references": "References",
+      "references_hint": "The content to list, in this order.",
+      "block_width": "Block width",
+      "background": "Background"
+    },
+    "choice": {
+      "variation_default": "Default",
+      "variation_summary": "Summary",
+      "variation_grid": "Grid",
+      "headline_h2": "H2",
+      "headline_h3": "H3"
+    },
+    "note": {
+      "no_references": "No references yet. Pick content in the sidebar.",
+      "missing": "“{{title}}” no longer exists and is not shown.",
+      "no_picker": "No content picker is registered in this editor."
+    }
+  }
+}

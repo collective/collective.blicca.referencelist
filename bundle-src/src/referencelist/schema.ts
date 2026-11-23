@@ -11,19 +11,21 @@
  */
 import { getStyleFieldDefinitionsFromRegistry } from '@plone/helpers';
 
+import { translate } from '../i18n';
+
 export const REFERENCELIST_BLOCK_TYPE = 'plone-collective.referencelist';
 
 const BACKGROUND_FIELD_NAME = 'backgroundColor';
 
-export const VARIATION_CHOICES: Array<[string, string]> = [
-  ['default', 'Default'],
-  ['summary', 'Summary'],
-  ['grid', 'Grid'],
+const variationChoices = (): Array<[string, string]> => [
+  ['default', translate('referencelist.choice.variation_default')],
+  ['summary', translate('referencelist.choice.variation_summary')],
+  ['grid', translate('referencelist.choice.variation_grid')],
 ];
 
-export const HEADLINE_TAG_CHOICES: Array<[string, string]> = [
-  ['h2', 'H2'],
-  ['h3', 'H3'],
+const headlineTagChoices = (): Array<[string, string]> => [
+  ['h2', translate('referencelist.choice.headline_h2')],
+  ['h3', translate('referencelist.choice.headline_h3')],
 ];
 
 /**
@@ -41,7 +43,7 @@ function backgroundField(data: Record<string, unknown>) {
     .map((definition) => [definition.name, definition.label || definition.name]);
   if (!choices.length) return null;
   return {
-    title: 'Background',
+    title: translate('referencelist.field.background'),
     choices,
     ...(choices.some(([name]) => name === 'none') ? { default: 'none' } : {}),
     styleField: true,
@@ -57,43 +59,43 @@ export function ReferenceListSchema({
     fieldsets: [
       {
         id: 'default',
-        title: 'Default',
+        title: translate('referencelist.fieldset.default'),
         fields: ['headline', 'headlineTag', 'variation', 'linkItems', 'references'],
       },
       {
         id: 'styling',
-        title: 'Styling',
+        title: translate('referencelist.fieldset.styling'),
         fields: ['blockWidth', ...(background ? [BACKGROUND_FIELD_NAME] : [])],
       },
     ],
     properties: {
-      headline: { title: 'Headline' },
+      headline: { title: translate('referencelist.field.headline') },
       headlineTag: {
-        title: 'Headline tag',
+        title: translate('referencelist.field.headline_tag'),
         widget: 'referencelist_select',
-        choices: HEADLINE_TAG_CHOICES,
+        choices: headlineTagChoices(),
         default: 'h2',
       },
       variation: {
-        title: 'Variation',
+        title: translate('referencelist.field.variation'),
         widget: 'referencelist_select',
-        choices: VARIATION_CHOICES,
+        choices: variationChoices(),
         default: 'default',
       },
       linkItems: {
-        title: 'Link items',
-        description: 'Make each item title a link to the item.',
+        title: translate('referencelist.field.link_items'),
+        description: translate('referencelist.field.link_items_hint'),
         type: 'boolean',
         // Not a storage guarantee: both renderers read an absent value as on.
         default: true,
       },
       references: {
-        title: 'References',
-        description: 'The content to list, in this order.',
+        title: translate('referencelist.field.references'),
+        description: translate('referencelist.field.references_hint'),
         widget: 'referencelist_references',
       },
       blockWidth: {
-        title: 'Block width',
+        title: translate('referencelist.field.block_width'),
         widget: 'width',
         default: 'default',
         styleField: true,
