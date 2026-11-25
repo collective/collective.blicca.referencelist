@@ -4,21 +4,19 @@
  * all hit the title's anchor, and a click on the description opens the
  * item. With Link items off, nothing on the card is a link.
  *
- * Prerequisites and environment as in references-picker.e2e.js; this
- * script needs no mockup bundle.
- *
- * Run: node card-link.e2e.js   (after `pnpm install` in this directory)
+ * Run: uv run --frozen --extra test invoke e2e -s card-link
  */
-const { chromium } = require('playwright-core');
-const { BASE, EXECUTABLE, PAGE_TYPE, PNG_B64, AUTH, api, fail } = require('./support');
+const { BASE, api, fail, login, remove, run } = require('@blicca/aurora-e2e/smoke-helpers');
+const { PNG_B64 } = require('./support');
 
 const FOLDER_ID = 'referencelist-e2e-card-link';
 const PAGE_ID = 'page';
+const PAGE_TYPE = 'Document';
 
 /** The page first: its edit lock would keep the folder. */
 async function cleanup() {
-  await api('DELETE', `/${FOLDER_ID}/${PAGE_ID}`);
-  await api('DELETE', `/${FOLDER_ID}`);
+  await remove(`${FOLDER_ID}/${PAGE_ID}`);
+  await remove(FOLDER_ID);
 }
 
 function block(id, headline, reference, extra = {}) {
@@ -64,46 +62,39 @@ function expectHits(actual, expected, what) {
   }
 }
 
-(async () => {
-  await cleanup();
-  await api('POST', '/', { '@type': 'Folder', id: FOLDER_ID, title: 'Card link e2e' });
-  const image = await api('POST', `/${FOLDER_ID}`, {
-    '@type': 'Image',
-    id: 'image',
-    title: 'E2E image',
-    description: 'The image the card links to.',
-    image: { data: PNG_B64, encoding: 'base64', filename: 'image.png', 'content-type': 'image/png' },
-  });
-  const reference = { '@id': image['@id'], UID: image.UID, '@type': 'Image', title: image.title };
-  await api('POST', `/${FOLDER_ID}`, {
-    '@type': PAGE_TYPE,
-    id: PAGE_ID,
-    title: 'Card link e2e page',
-    blocks: {
-      __somersault__: {
-        '@type': '__somersault__',
-        value: [
-          { type: 'title', children: [{ text: 'Card link e2e page' }] },
-          block('linked', 'Linked', reference),
-          block('unlinked', 'Unlinked', reference, { linkItems: false }),
-        ],
+run(
+  'card-link',
+  async (page) => {
+    await api('POST', '/', { '@type': 'Folder', id: FOLDER_ID, title: 'Card link e2e' });
+    const { body: image } = await api('POST', `/${FOLDER_ID}`, {
+      '@type': 'Image',
+      id: 'image',
+      title: 'E2E image',
+      description: 'The image the card links to.',
+      image: { data: PNG_B64, encoding: 'base64', filename: 'image.png', 'content-type': 'image/png' },
+    });
+    const reference = { '@id': image['@id'], UID: image.UID, '@type': 'Image', title: image.title };
+    await api('POST', `/${FOLDER_ID}`, {
+      '@type': PAGE_TYPE,
+      id: PAGE_ID,
+      title: 'Card link e2e page',
+      blocks: {
+        __somersault__: {
+          '@type': '__somersault__',
+          value: [
+            { type: 'title', children: [{ text: 'Card link e2e page' }] },
+            block('linked', 'Linked', reference),
+            block('unlinked', 'Unlinked', reference, { linkItems: false }),
+          ],
+        },
       },
-    },
-    blocks_layout: { items: ['__somersault__'] },
-  });
+      blocks_layout: { items: ['__somersault__'] },
+    });
 
-  const browser = await chromium.launch(EXECUTABLE ? { executablePath: EXECUTABLE } : {});
-  const context = await browser.newContext({
-    viewport: { width: 1280, height: 900 },
-    extraHTTPHeaders: { Authorization: AUTH },
-  });
-  const page = await context.newPage();
-  const pageErrors = [];
-  page.on('pageerror', (error) => pageErrors.push(error.stack || String(error)));
-
-  try {
+    await login(page);
     await page.goto(`${BASE}/${FOLDER_ID}/${PAGE_ID}`, { waitUntil: 'load' });
-    const imagePath = new URL(image['@id']).pathname;
+    // Plone links an Image from a listing to its /view page.
+    const imagePath = `${new URL(image['@id']).pathname}/view`;
 
     expectHits(await hits(page, 'Linked'), imagePath, 'Link items on');
     expectHits(await hits(page, 'Unlinked'), null, 'Link items off');
@@ -122,14 +113,6 @@ function expectHits(actual, expected, what) {
       () => console.log('ok: a click on the description opens the item'),
       () => fail(`a click on the description left the page at ${page.url()}`),
     );
-
-    if (pageErrors.length) fail(`uncaught page errors:\n${pageErrors.join('\n')}`);
-    if (process.exitCode !== 1) console.log('PASS');
-  } finally {
-    await browser.close();
-    await cleanup();
-  }
-})().catch((error) => {
-  console.error('E2E crashed:', error);
-  process.exit(1);
-});
+  },
+  { cleanup },
+);
