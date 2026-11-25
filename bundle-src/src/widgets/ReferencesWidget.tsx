@@ -118,7 +118,11 @@ export function ReferencesWidget(props: ReferencesWidgetProps) {
           />
         ) : (
           <>
-            <ol id={controlId} className="m-0 list-inside p-0 text-sm text-quanta-iron">
+            <ol
+              id={controlId}
+              className="m-0 p-0 text-sm text-quanta-iron"
+              style={{ listStyle: 'decimal inside' }}
+            >
               {state.references.map((reference) => (
                 <li key={referenceKey(reference)}>{titleOf(reference)}</li>
               ))}

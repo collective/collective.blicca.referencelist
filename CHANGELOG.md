@@ -2,6 +2,12 @@
 
 ## 1.0.0a8 (unreleased)
 
+- Develop and test against the `@plone/*` packages the editor ships
+  (`@plone/cmsui` 1.0.0-alpha.15).
+- A test fails when a component uses an editor utility class that is in none
+  of those packages, since the editor's sheet then lacks it.
+- Number the picked references again in an editor without a content picker:
+  the list used `list-inside`, which the editor's sheet lacks.
 - The browser tests start their own Plone site through a plone.app.testing
   layer and no longer need a running instance: `uv run --extra test invoke
   e2e`. They also run the shared check that the block is installed. The

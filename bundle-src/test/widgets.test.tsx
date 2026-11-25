@@ -82,8 +82,11 @@ describe('registration', () => {
 
   it('claims no generic key', () => {
     expect(upstream.getWidget('object_browser')).toBe(UpstreamObjectBrowserWidget);
-    expect(upstream.getWidget('select')).toBeUndefined();
-    expect(choicesWidgetOf(upstream)).toBeUndefined();
+    const ours = new Set<unknown>(Object.values(REFERENCELIST_WIDGETS));
+    for (const widget of [upstream.getWidget('select'), choicesWidgetOf(upstream)]) {
+      expect(widget).toBeDefined();
+      expect(ours.has(widget)).toBe(false);
+    }
   });
 });
 

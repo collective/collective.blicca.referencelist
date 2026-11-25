@@ -10,6 +10,16 @@ measures the rendered element in Chromium: `offsetHeight`, a computed style,
 a line count. A test that reads stylesheet text or renders in jsdom proves a
 rule exists, not that it wins the cascade.
 
+## The block styles its own markup
+
+Classes carry the `referencelist` prefix or are the host's listing classes
+(`item`, `headline`, `summary`), and are styled in `bundle-src/src/styles.css`.
+Editor utilities appear only as class strings copied verbatim from a host
+widget. Any other size or layout goes in the stylesheet, or in an inline
+style on sidebar markup, since Aurora proper renders the sidebar outside the
+stylesheet's scope roots (contract §6.5). `test/borrowed-utilities.test.ts`
+checks the borrowed ones.
+
 ## A GenericSetup profile change comes with an upgrade step
 
 Any change under `profiles/` (registry.xml, types, workflows, catalog,

@@ -15,8 +15,7 @@ import { REFERENCELIST_WIDGETS } from '../src/widgets';
 import {
   UPSTREAM_BLOCKS,
   UpstreamObjectBrowserWidget,
-  UpstreamTextField,
-  choicesWidgetOf,
+  UpstreamTextWidget,
   installUpstreamRegistry,
   resolveWidget,
 } from './upstream-registry';
@@ -34,8 +33,7 @@ const bundlePath = path.resolve(
 describe('the fixture is Aurora', () => {
   it('registers cmsui’s own widgets and no Blicca substitution', () => {
     expect(aurora.getWidget('object_browser')).toBe(UpstreamObjectBrowserWidget);
-    expect((aurora as any).widgets.default).toBe(UpstreamTextField);
-    expect(choicesWidgetOf(aurora)).toBeUndefined();
+    expect((aurora as any).widgets.default).toBe(UpstreamTextWidget);
     expect(aurora.getUtility({ type: 'styleFieldDefinition', name: 'backgroundColor' }).method).toBeUndefined();
   });
 });
@@ -157,6 +155,7 @@ describe('bundle hygiene', () => {
     for (const forbidden of [
       '@plone/cmsui',
       '@plone/components',
+      '@plone/quanta',
       '@plone/blocks',
       '@plone/theming',
       '@plone/layout',

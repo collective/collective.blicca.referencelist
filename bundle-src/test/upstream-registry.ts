@@ -1,7 +1,7 @@
 /**
  * An Aurora-shaped registry, and nothing more: Aurora's own five installers
  * at the versions the host pins, with none of the Blicca wrapper's
- * additions (`choices`, the `backgroundColor` style field, the substituted
+ * additions (the `backgroundColor` style field, the substituted
  * `object_browser`). A field that only works because Blicca registered
  * something fails here rather than in Aurora proper.
  */
@@ -13,7 +13,7 @@ import installBlocks from '@plone/blocks';
 import installLayout from '@plone/layout';
 import installCmsui from '@plone/cmsui';
 
-import { TextField } from '@plone/components/quanta';
+import { TextWidget } from '@plone/cmsui/components/TextWidget/TextWidget';
 import { ObjectBrowserWidget } from '@plone/cmsui/components/ObjectBrowserWidget/ObjectBrowserWidget';
 
 export type UpstreamConfig = {
@@ -29,11 +29,11 @@ export type UpstreamConfig = {
 };
 
 /** Upstream's default widget: every unmatched field lands here. */
-export const UpstreamTextField = TextField as unknown as ComponentType<any>;
+export const UpstreamTextWidget = TextWidget as unknown as ComponentType<any>;
 export const UpstreamObjectBrowserWidget = ObjectBrowserWidget as unknown as ComponentType<any>;
 
-/** The blocks `@plone/blocks` registers; ours must appear beside them. */
-export const UPSTREAM_BLOCKS = ['image', 'teaser', 'video', 'listing'];
+/** The blocks `@plone/blocks` registers (the Blicca wrapper drops `maps`); ours must appear beside them. */
+export const UPSTREAM_BLOCKS = ['image', 'teaser', 'video', 'listing', 'maps'];
 
 const installed = new WeakSet<object>();
 
@@ -59,9 +59,10 @@ export function choicesWidgetOf(config: UpstreamConfig): unknown {
 }
 
 /**
- * `Field.tsx`'s widget resolution for the attributes this schema uses:
- * field id first, then a string `widget` (short-circuiting to the default),
- * then `choices`, then `type`, then the default.
+ * `Field.tsx`'s widget resolution for the attributes this schema uses: an
+ * `id` widget of the field's name, then the `widget` name, then `choices`,
+ * then `type`, then the default. Each lane reads only its own widget
+ * category, and an unknown `widget` name falls through to the next lane.
  */
 export function resolveWidget(
   config: UpstreamConfig,
@@ -69,12 +70,11 @@ export function resolveWidget(
   property: Record<string, any>,
 ) {
   const c = config as any;
-  const byFieldId = c.getWidget(property.id ?? name) ?? null;
-  if (byFieldId) return byFieldId;
-  if (typeof property.widget === 'string') {
-    return c.getWidget(property.widget) ?? c.widgets.default;
-  }
-  if (property.choices || property.vocabulary) return c.widgets?.choices ?? null;
-  if (property.type) return c.getWidget(property.type) ?? null;
-  return c.widgets.default;
+  return (
+    c.getWidget(name, 'id') ??
+    (typeof property.widget === 'string' ? c.getWidget(property.widget, 'widget') : null) ??
+    (property.choices || property.vocabulary ? c.widgets?.choices : null) ??
+    (property.type ? c.getWidget(property.type, 'type') : null) ??
+    c.widgets.default
+  );
 }

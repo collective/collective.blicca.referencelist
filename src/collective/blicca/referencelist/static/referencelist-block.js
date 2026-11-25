@@ -399,7 +399,15 @@ function ReferencesWidget(props) {
         },
         state.generation
       ) : /* @__PURE__ */ jsxs(Fragment, { children: [
-        /* @__PURE__ */ jsx("ol", { id: controlId, className: "m-0 list-inside p-0 text-sm text-quanta-iron", children: state.references.map((reference) => /* @__PURE__ */ jsx("li", { children: titleOf(reference) }, referenceKey(reference))) }),
+        /* @__PURE__ */ jsx(
+          "ol",
+          {
+            id: controlId,
+            className: "m-0 p-0 text-sm text-quanta-iron",
+            style: { listStyle: "decimal inside" },
+            children: state.references.map((reference) => /* @__PURE__ */ jsx("li", { children: titleOf(reference) }, referenceKey(reference)))
+          }
+        ),
         /* @__PURE__ */ jsx("p", { className: "text-xs font-normal text-quanta-pigeon", children: translate("referencelist.note.no_picker") })
       ] })
     }

@@ -31,8 +31,8 @@ and commit the result whenever `src/` changes.
   repository root holds both renderers to it.
 - `src/referencelist/ReferenceListEdit.tsx`: the view in edit mode plus the
   canvas notices.
-- `src/widgets/`: `referencelist_select` (a select over `choices`, since
-  only the Blicca host registers a `choices` widget) and
+- `src/widgets/`: `referencelist_select` (a select over `choices`, the
+  same one in every host) and
   `referencelist_references` (the host's own `object_browser`, mounted in
   multiple mode on the stored references; the selection it reports
   replaces the list).
