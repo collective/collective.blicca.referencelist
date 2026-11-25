@@ -1,9 +1,8 @@
 /**
  * `referencelist_select` — a `<select>` over a schema property's `choices`.
  *
- * Only the Blicca host registers a `choices` widget; in Aurora proper a
- * field relying on `choices` alone degrades to a text input. Naming the
- * widget resolves the same field to this control in both hosts.
+ * Naming the widget gives the field this control in every host: before cmsui
+ * 1.0.0-alpha.15 only the Blicca editor registered a `choices` widget.
  *
  * Controlled: a select has no caret to lose. With nothing stored it shows
  * the schema's `default`, which is what both renderers fall back to; showing

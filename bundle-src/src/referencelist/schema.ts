@@ -6,8 +6,8 @@
  * renderer's index-keyed fields never shift.
  *
  * The two choice fields carry `widget: 'referencelist_select'` rather than
- * bare `choices`: only the Blicca host registers a `choices` widget, and in
- * Aurora proper a field relying on it degrades to a text input.
+ * bare `choices`, so they are the same select in every host: before cmsui
+ * 1.0.0-alpha.15 only the Blicca editor registered a `choices` widget.
  */
 import { getStyleFieldDefinitionsFromRegistry } from '@plone/helpers';
 
