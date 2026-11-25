@@ -2,6 +2,10 @@
 
 ## 1.0.0a8 (unreleased)
 
+- The browser tests start their own Plone site through a plone.app.testing
+  layer and no longer need a running instance: `uv run --extra test invoke
+  e2e`. They also run the shared check that the block is installed. The
+  package now requires Python 3.11, as `plone.blicca.auroraeditor` does.
 
 - The editor half is linted: `pnpm lint` fails on literal JSX text and on a
   literal `aria-label`, `alt`, `placeholder` or `title`. Tests fail when a
