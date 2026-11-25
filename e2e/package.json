@@ -2,10 +2,7 @@
   "name": "@plone-collective/aurora-referencelist-block-e2e",
   "version": "1.0.0",
   "private": true,
-  "description": "Browser e2e checks for the Reference List block in the Aurora editor.",
-  "scripts": {
-    "e2e": "node references-picker.e2e.js && node card-link.e2e.js"
-  },
+  "description": "Browser tests of the Reference List block, run by invoke e2e.",
   "devDependencies": {
     "playwright-core": "^1.61.1"
   }

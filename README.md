@@ -385,23 +385,22 @@ pnpm typecheck
 uv run --extra test pytest
 ```
 
-`e2e/` drives the block in a running site with playwright-core: in the
-editor, picking six images in one visit to the content browser, removing
-one, dragging one to the top, adding one more, saving and reloading; on the
-page, clicking a card's picture and description. Each script builds its
-fixture in the folder `AURORA_E2E_BASE` names and removes it again; the
-add-on must be installed there.
+`e2e/` drives the block in a browser (playwright-core) on a Plone site that
+the test suite starts itself, with this add-on installed on top of the
+editor's browser fixture: in the editor, picking six images in one visit to
+the content browser, removing one, adding one more, dragging one to the top,
+saving and reloading; on the page, clicking a card's picture and
+description. Each script builds its fixture on that site and removes it
+again. `invoke e2e` needs node, pnpm and a Chrome or Chromium.
 
 ```bash
-cd e2e
-pnpm install
-AURORA_E2E_BASE=http://localhost:8080/Plone AURORA_E2E_PAGE_TYPE=Article pnpm e2e
+uv run --frozen --extra test invoke e2e                       # all scripts
+uv run --frozen --extra test invoke e2e -s references-picker  # one script
 ```
 
-`AURORA_E2E_USER`, `AURORA_E2E_PASSWORD`, `AURORA_E2E_CHROMIUM` (a Chromium
-executable) and `AURORA_E2E_REROUTE` (`"<prefix>=><replacement>"`, a URL
-rewrite for the mockup bundle) are optional; the header of
-`e2e/references-picker.e2e.js` lists them.
+The task installs `e2e/`'s packages, runs `tests/test_e2e.py` and writes the
+log to `var/test-logs/`. `AURORA_E2E_CHROMIUM` names a Chromium executable
+to use instead of the system's.
 
 Every change to a GenericSetup profile XML file needs an upgrade step, even
 in an alpha release. Scaffold it with `plonecli add upgrade_step`.

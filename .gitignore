@@ -95,3 +95,6 @@ blobs/
 *.log
 .DS_Store
 Thumbs.db
+
+# Browser test logs (invoke e2e)
+/var/

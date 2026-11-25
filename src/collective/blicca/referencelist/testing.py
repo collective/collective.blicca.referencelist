@@ -7,11 +7,13 @@ import plone.blicca.auroraeditor
 import plone.restapi
 import plone.volto
 from plone.app.contenttypes.testing import PLONE_APP_CONTENTTYPES_FIXTURE
+from plone.app.testing import applyProfile
 from plone.app.testing import FunctionalTesting
 from plone.app.testing import IntegrationTesting
 from plone.app.testing import PloneSandboxLayer
 from plone.app.testing import SITE_OWNER_NAME
 from plone.app.testing import SITE_OWNER_PASSWORD
+from plone.blicca.auroraeditor.testing import PLONE_BLICCA_AURORAEDITOR_BROWSER_FIXTURE
 from plone.testing.zope import WSGI_SERVER_FIXTURE
 
 import collective.blicca.referencelist
@@ -60,6 +62,33 @@ FUNCTIONAL_TESTING = FunctionalTesting(
 ACCEPTANCE_TESTING = FunctionalTesting(
     bases=(FIXTURE, WSGI_SERVER_FIXTURE),
     name="CollectiveBliccaReferencelistLayer:AcceptanceTesting",
+)
+
+
+class E2ELayer(PloneSandboxLayer):
+    """The site the browser tests drive (tests/test_e2e.py).
+
+    The editor's browser fixture brings Barceloneta, the editor and its blocks
+    profiles; this layer adds the block add-on on top of it.
+    """
+
+    defaultBases = (PLONE_BLICCA_AURORAEDITOR_BROWSER_FIXTURE,)
+
+    def setUpZope(self, app, configurationContext):
+        os.environ.setdefault("zope_i18n_compile_mo_files", "true")
+        # The summary serializer's metadata, as in the unit layer above.
+        self.loadZCML(package=plone.volto)
+        self.loadZCML(package=collective.blicca.referencelist)
+
+    def setUpPloneSite(self, portal):
+        applyProfile(portal, "collective.blicca.referencelist:default")
+
+
+E2E_FIXTURE = E2ELayer()
+
+E2E_TESTING = FunctionalTesting(
+    bases=(E2E_FIXTURE, WSGI_SERVER_FIXTURE),
+    name="CollectiveBliccaReferencelistLayer:E2ETesting",
 )
 
 
