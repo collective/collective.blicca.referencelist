@@ -104,8 +104,8 @@ run(
       id: PAGE_ID,
       title: 'Reference list e2e page',
       blocks: {
-        __somersault__: {
-          '@type': '__somersault__',
+        main: {
+          '@type': 'plate',
           value: [
             { type: 'title', children: [{ text: 'Reference list e2e page' }] },
             {
@@ -118,7 +118,7 @@ run(
           ],
         },
       },
-      blocks_layout: { items: ['__somersault__'] },
+      blocks_layout: { items: [] },
     });
 
     await login(page);
@@ -168,7 +168,7 @@ run(
   await page.click('.aurora-save');
   await page.waitForTimeout(3000);
   const { body: saved } = await api('GET', `/${FOLDER_ID}/${PAGE_ID}`);
-  const node = (saved.blocks.__somersault__.value || []).find((n) => n.id === BLOCK_ID);
+  const node = (saved.blocks.main.value || []).find((n) => n.id === BLOCK_ID);
   expectList(
     (node?.references || []).map((reference) => reference.UID),
     [3, 1, 2, 4, 5, 6].map((n) => uids[title(n)]),

@@ -79,8 +79,8 @@ run(
       id: PAGE_ID,
       title: 'Card link e2e page',
       blocks: {
-        __somersault__: {
-          '@type': '__somersault__',
+        main: {
+          '@type': 'plate',
           value: [
             { type: 'title', children: [{ text: 'Card link e2e page' }] },
             block('linked', 'Linked', reference),
@@ -88,7 +88,7 @@ run(
           ],
         },
       },
-      blocks_layout: { items: ['__somersault__'] },
+      blocks_layout: { items: [] },
     });
 
     await login(page);

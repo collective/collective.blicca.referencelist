@@ -29,7 +29,7 @@ dependencies = [
     # step 1002 deletes this add-on's own orphaned record. The block also
     # imports plone.blicca.auroraeditor.rendering, versioned by this
     # distribution, independently of the retired block-api number.
-    "plone.blicca.auroraeditor>=1.0.0a4",
+    "plone.blicca.auroraeditor>=2.0.0a1",
     "plone.restapi",
 ]
 
