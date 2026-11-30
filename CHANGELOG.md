@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0a8 (unreleased)
+## 1.0.0a8 (2026-11-30)
 
 - Develop and test against the `@plone/*` packages the editor ships
   (`@plone/cmsui` 1.0.0-alpha.19).
