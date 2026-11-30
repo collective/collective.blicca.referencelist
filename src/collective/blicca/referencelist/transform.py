@@ -7,7 +7,7 @@ serialization and strips both again on save (block add-on contract §5.3).
 
 Registered for content with the ``IBlocks`` behavior and for the site root,
 so a reference list in a footer stored on the root works on every page.
-plone.restapi's blocks visitor recurses into the somersault tree, so the
+plone.restapi's blocks visitor recurses into the Plate tree, so the
 nested block nodes are transformed too.
 """
 

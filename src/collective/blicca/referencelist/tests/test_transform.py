@@ -4,8 +4,8 @@ import pytest
 from plone import api
 from plone.app.testing import setRoles
 from plone.app.testing import TEST_USER_ID
-from plone.blicca.auroraeditor import SOMERSAULT_BLOCK_ID
-from plone.blicca.auroraeditor import SOMERSAULT_BLOCK_TYPE
+from plone.blicca.auroraeditor import MAIN_REGION
+from plone.blicca.auroraeditor import PLATE_TYPE
 from plone.restapi.behaviors import IBlocks
 from plone.restapi.interfaces import IBlockFieldDeserializationTransformer
 from plone.restapi.interfaces import IBlockFieldSerializationTransformer
@@ -24,8 +24,8 @@ from collective.blicca.referencelist.transform import ReferenceListSerializer
 from collective.blicca.referencelist.transform import ReferenceListSerializerRoot
 
 
-def somersault(value):
-    return {SOMERSAULT_BLOCK_ID: {"@type": SOMERSAULT_BLOCK_TYPE, "value": value}}
+def main_region(value):
+    return {MAIN_REGION: {"@type": PLATE_TYPE, "value": value}}
 
 
 def reference_block(**fields):
@@ -118,11 +118,11 @@ class TestSerializer(TransformTestCase):
             assert [type(h) for h in handlers] == [cls]
             assert handlers[0].order == 200
 
-    def test_runs_inside_the_somersault_tree(self):
-        self.doc.blocks = somersault([reference_block(references=[self._ref(self.page)])])
-        self.doc.blocks_layout = {"items": [SOMERSAULT_BLOCK_ID]}
+    def test_runs_inside_the_plate_tree(self):
+        self.doc.blocks = main_region([reference_block(references=[self._ref(self.page)])])
+        self.doc.blocks_layout = {"items": [MAIN_REGION]}
         serialized = getMultiAdapter((self.doc, self.request), ISerializeToJson)()
-        node = serialized["blocks"][SOMERSAULT_BLOCK_ID]["value"][0]
+        node = serialized["blocks"][MAIN_REGION]["value"][0]
         assert [item["title"] for item in node["items"]] == ["A page"]
         assert node["missing"] == []
         # plone.restapi's own resolveuid pass gave the reference its URL back.
@@ -162,9 +162,9 @@ class TestDeserializer(TransformTestCase):
         )
         getMultiAdapter((self.doc, self.request), IDeserializeFromJson)(
             validate_all=False,
-            data={"blocks": somersault([node]), "blocks_layout": {"items": [SOMERSAULT_BLOCK_ID]}},
+            data={"blocks": main_region([node]), "blocks_layout": {"items": [MAIN_REGION]}},
         )
-        stored = self.doc.blocks[SOMERSAULT_BLOCK_ID]["value"][0]
+        stored = self.doc.blocks[MAIN_REGION]["value"][0]
         assert "items" not in stored
         assert "missing" not in stored
         assert stored["references"][0]["@id"] == f"../resolveuid/{IUUID(self.page)}"
