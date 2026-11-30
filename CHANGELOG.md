@@ -3,7 +3,7 @@
 ## 1.0.0a8 (unreleased)
 
 - Develop and test against the `@plone/*` packages the editor ships
-  (`@plone/cmsui` 1.0.0-alpha.15).
+  (`@plone/cmsui` 1.0.0-alpha.19).
 - A test fails when a component uses an editor utility class that is in none
   of those packages, since the editor's sheet then lacks it.
 - Number the picked references again in an editor without a content picker:
