@@ -88,7 +88,7 @@ run(
           ],
         },
       },
-      blocks_layout: { items: ['main'] },
+      blocks_layout: { items: [] },
     });
 
     await login(page);

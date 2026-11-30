@@ -120,7 +120,7 @@ class TestSerializer(TransformTestCase):
 
     def test_runs_inside_the_plate_tree(self):
         self.doc.blocks = main_region([reference_block(references=[self._ref(self.page)])])
-        self.doc.blocks_layout = {"items": [MAIN_REGION]}
+        self.doc.blocks_layout = {"items": []}
         serialized = getMultiAdapter((self.doc, self.request), ISerializeToJson)()
         node = serialized["blocks"][MAIN_REGION]["value"][0]
         assert [item["title"] for item in node["items"]] == ["A page"]
@@ -162,7 +162,7 @@ class TestDeserializer(TransformTestCase):
         )
         getMultiAdapter((self.doc, self.request), IDeserializeFromJson)(
             validate_all=False,
-            data={"blocks": main_region([node]), "blocks_layout": {"items": [MAIN_REGION]}},
+            data={"blocks": main_region([node]), "blocks_layout": {"items": []}},
         )
         stored = self.doc.blocks[MAIN_REGION]["value"][0]
         assert "items" not in stored
