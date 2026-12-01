@@ -30,22 +30,19 @@ const headlineTagChoices = (): Array<[string, string]> => [
 
 /**
  * Backgrounds are the host's palette: where the host registers no
- * `backgroundColor` style field the control is absent by mechanism.
+ * `backgroundColor` style field the control is absent by mechanism. The
+ * editor fills the choices (None first) and the default from the
+ * `block_style_fields` record, so the property declares neither.
  */
 function backgroundField(data: Record<string, unknown>) {
   const definitions = getStyleFieldDefinitionsFromRegistry(BACKGROUND_FIELD_NAME, {
     data,
     blockType: REFERENCELIST_BLOCK_TYPE,
     fieldName: BACKGROUND_FIELD_NAME,
-  }) as Array<{ name?: unknown; label?: unknown }>;
-  const choices = definitions
-    .filter((definition) => typeof definition?.name === 'string')
-    .map((definition) => [definition.name, definition.label || definition.name]);
-  if (!choices.length) return null;
+  }) as unknown[];
+  if (!definitions.length) return null;
   return {
     title: translate('referencelist.field.background'),
-    choices,
-    ...(choices.some(([name]) => name === 'none') ? { default: 'none' } : {}),
     styleField: true,
   };
 }
