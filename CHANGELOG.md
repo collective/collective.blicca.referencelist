@@ -2,6 +2,9 @@
 
 ## 1.0.0a9 (unreleased)
 
+- The Background choices, with None first, and their default now come from the
+  editor and its `block_style_fields` registry record; the block declares
+  only the field. Requires a `plone.blicca.auroraeditor` with that record.
 
 - Tests and e2e fixtures store the page body the way the editor now does:
   in the `main` region with `"@type": "plate"`, not in `__somersault__`,

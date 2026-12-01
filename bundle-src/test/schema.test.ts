@@ -1,9 +1,18 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
+import config from '@plone/registry';
 
 import { ReferenceListSchema, REFERENCELIST_BLOCK_TYPE } from '../src/referencelist/schema';
 import { REFERENCELIST_WIDGETS } from '../src/widgets';
 
 describe('the sidebar schema', () => {
+  afterEach(() => {
+    (config as any).registerUtility({
+      type: 'styleFieldDefinition',
+      name: 'backgroundColor',
+      method: () => [],
+    });
+  });
+
   const schema = ReferenceListSchema({ formData: {} });
 
   it('names the block', () => {
@@ -75,5 +84,18 @@ describe('the sidebar schema', () => {
     expect(width.styleField).toBe(true);
     expect(width.default).toBe('default');
     expect('backgroundColor' in schema.properties).toBe(false);
+  });
+
+  it('leaves the background choices and default to the editor', () => {
+    (config as any).registerUtility({
+      type: 'styleFieldDefinition',
+      name: 'backgroundColor',
+      method: () => [{ name: 'primary', label: 'Primary', style: {} }],
+    });
+    const background = ReferenceListSchema().properties.backgroundColor as any;
+    expect(background.styleField).toBe(true);
+    expect(background.choices).toBeUndefined();
+    expect(background.default).toBeUndefined();
+    expect(background.widget).toBeUndefined();
   });
 });
