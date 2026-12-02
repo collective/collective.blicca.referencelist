@@ -15,7 +15,7 @@ import { translate } from '../i18n';
 
 export const REFERENCELIST_BLOCK_TYPE = 'plone-collective.referencelist';
 
-const BACKGROUND_FIELD_NAME = 'backgroundColor';
+const THEME_FIELD_NAME = 'theme';
 
 const variationChoices = (): Array<[string, string]> => [
   ['default', translate('referencelist.choice.variation_default')],
@@ -29,20 +29,20 @@ const headlineTagChoices = (): Array<[string, string]> => [
 ];
 
 /**
- * Backgrounds are the host's palette: where the host registers no
- * `backgroundColor` style field the control is absent by mechanism. The
+ * Themes are the host's palette: where the host registers no
+ * `theme` style field the control is absent by mechanism. The
  * editor fills the choices (None first) and the default from the
  * `block_style_fields` record, so the property declares neither.
  */
-function backgroundField(data: Record<string, unknown>) {
-  const definitions = getStyleFieldDefinitionsFromRegistry(BACKGROUND_FIELD_NAME, {
+function themeField(data: Record<string, unknown>) {
+  const definitions = getStyleFieldDefinitionsFromRegistry(THEME_FIELD_NAME, {
     data,
     blockType: REFERENCELIST_BLOCK_TYPE,
-    fieldName: BACKGROUND_FIELD_NAME,
+    fieldName: THEME_FIELD_NAME,
   }) as unknown[];
   if (!definitions.length) return null;
   return {
-    title: translate('referencelist.field.background'),
+    title: translate('referencelist.field.theme'),
     styleField: true,
   };
 }
@@ -50,7 +50,7 @@ function backgroundField(data: Record<string, unknown>) {
 export function ReferenceListSchema({
   formData = {},
 }: { formData?: Record<string, unknown> } = {}) {
-  const background = backgroundField(formData);
+  const theme = themeField(formData);
   return {
     title: 'Reference list',
     fieldsets: [
@@ -62,7 +62,7 @@ export function ReferenceListSchema({
       {
         id: 'styling',
         title: translate('referencelist.fieldset.styling'),
-        fields: ['blockWidth', ...(background ? [BACKGROUND_FIELD_NAME] : [])],
+        fields: ['blockWidth', ...(theme ? [THEME_FIELD_NAME] : [])],
       },
     ],
     properties: {
@@ -97,7 +97,7 @@ export function ReferenceListSchema({
         default: 'default',
         styleField: true,
       },
-      ...(background ? { [BACKGROUND_FIELD_NAME]: background } : {}),
+      ...(theme ? { [THEME_FIELD_NAME]: theme } : {}),
     },
     required: [],
   };

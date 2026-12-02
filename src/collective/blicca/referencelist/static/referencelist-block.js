@@ -112,11 +112,11 @@ function titleOf(item) {
 function descriptionOf(item) {
   return asText$1(item.description);
 }
-const referencelist$1 = { "fieldset": { "default": "Standard", "styling": "Gestaltung" }, "field": { "headline": "Überschrift", "headline_tag": "Überschrifts-Tag", "variation": "Variante", "link_items": "Einträge verlinken", "link_items_hint": "Jeden Eintragstitel mit dem Eintrag verlinken.", "references": "Verweise", "references_hint": "Die aufzulistenden Inhalte, in dieser Reihenfolge.", "block_width": "Blockbreite", "background": "Hintergrund" }, "choice": { "variation_default": "Standard", "variation_summary": "Zusammenfassung", "variation_grid": "Raster", "headline_h2": "H2", "headline_h3": "H3" }, "note": { "no_references": "Noch keine Verweise. Wähle Inhalte in der Seitenleiste.", "missing": "„{{title}}“ existiert nicht mehr und wird nicht angezeigt.", "no_picker": "In diesem Editor ist keine Inhaltsauswahl registriert." } };
+const referencelist$1 = { "fieldset": { "default": "Standard", "styling": "Gestaltung" }, "field": { "headline": "Überschrift", "headline_tag": "Überschrifts-Tag", "variation": "Variante", "link_items": "Einträge verlinken", "link_items_hint": "Jeden Eintragstitel mit dem Eintrag verlinken.", "references": "Verweise", "references_hint": "Die aufzulistenden Inhalte, in dieser Reihenfolge.", "block_width": "Blockbreite", "theme": "Theme" }, "choice": { "variation_default": "Standard", "variation_summary": "Zusammenfassung", "variation_grid": "Raster", "headline_h2": "H2", "headline_h3": "H3" }, "note": { "no_references": "Noch keine Verweise. Wähle Inhalte in der Seitenleiste.", "missing": "„{{title}}“ existiert nicht mehr und wird nicht angezeigt.", "no_picker": "In diesem Editor ist keine Inhaltsauswahl registriert." } };
 const de = {
   referencelist: referencelist$1
 };
-const referencelist = { "fieldset": { "default": "Default", "styling": "Styling" }, "field": { "headline": "Headline", "headline_tag": "Headline tag", "variation": "Variation", "link_items": "Link items", "link_items_hint": "Make each item title a link to the item.", "references": "References", "references_hint": "The content to list, in this order.", "block_width": "Block width", "background": "Background" }, "choice": { "variation_default": "Default", "variation_summary": "Summary", "variation_grid": "Grid", "headline_h2": "H2", "headline_h3": "H3" }, "note": { "no_references": "No references yet. Pick content in the sidebar.", "missing": "“{{title}}” no longer exists and is not shown.", "no_picker": "No content picker is registered in this editor." } };
+const referencelist = { "fieldset": { "default": "Default", "styling": "Styling" }, "field": { "headline": "Headline", "headline_tag": "Headline tag", "variation": "Variation", "link_items": "Link items", "link_items_hint": "Make each item title a link to the item.", "references": "References", "references_hint": "The content to list, in this order.", "block_width": "Block width", "theme": "Theme" }, "choice": { "variation_default": "Default", "variation_summary": "Summary", "variation_grid": "Grid", "headline_h2": "H2", "headline_h3": "H3" }, "note": { "no_references": "No references yet. Pick content in the sidebar.", "missing": "“{{title}}” no longer exists and is not shown.", "no_picker": "No content picker is registered in this editor." } };
 const en = {
   referencelist
 };
@@ -204,7 +204,7 @@ function ReferenceListIcon(props) {
   );
 }
 const REFERENCELIST_BLOCK_TYPE = "plone-collective.referencelist";
-const BACKGROUND_FIELD_NAME = "backgroundColor";
+const THEME_FIELD_NAME = "theme";
 const variationChoices = () => [
   ["default", translate("referencelist.choice.variation_default")],
   ["summary", translate("referencelist.choice.variation_summary")],
@@ -214,22 +214,22 @@ const headlineTagChoices = () => [
   ["h2", translate("referencelist.choice.headline_h2")],
   ["h3", translate("referencelist.choice.headline_h3")]
 ];
-function backgroundField(data) {
-  const definitions = getStyleFieldDefinitionsFromRegistry(BACKGROUND_FIELD_NAME, {
+function themeField(data) {
+  const definitions = getStyleFieldDefinitionsFromRegistry(THEME_FIELD_NAME, {
     data,
     blockType: REFERENCELIST_BLOCK_TYPE,
-    fieldName: BACKGROUND_FIELD_NAME
+    fieldName: THEME_FIELD_NAME
   });
   if (!definitions.length) return null;
   return {
-    title: translate("referencelist.field.background"),
+    title: translate("referencelist.field.theme"),
     styleField: true
   };
 }
 function ReferenceListSchema({
   formData = {}
 } = {}) {
-  const background = backgroundField(formData);
+  const theme = themeField(formData);
   return {
     title: "Reference list",
     fieldsets: [
@@ -241,7 +241,7 @@ function ReferenceListSchema({
       {
         id: "styling",
         title: translate("referencelist.fieldset.styling"),
-        fields: ["blockWidth", ...background ? [BACKGROUND_FIELD_NAME] : []]
+        fields: ["blockWidth", ...theme ? [THEME_FIELD_NAME] : []]
       }
     ],
     properties: {
@@ -276,7 +276,7 @@ function ReferenceListSchema({
         default: "default",
         styleField: true
       },
-      ...background ? { [BACKGROUND_FIELD_NAME]: background } : {}
+      ...theme ? { [THEME_FIELD_NAME]: theme } : {}
     },
     required: []
   };

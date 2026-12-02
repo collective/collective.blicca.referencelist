@@ -45,7 +45,7 @@ block package for Aurora, `@plone-collective/aurora-referencelist-block`, see
   page will, says when nothing is picked yet, and names a reference whose
   target no longer exists.
 - **One markup, one stylesheet** for the public page, the editor canvas
-  and an Aurora frontend. Block width and background colour come from the
+  and an Aurora frontend. Block width and theme come from the
   editor's regular block styling controls.
 
 ## Requirements
@@ -84,7 +84,7 @@ sidebar. The canvas is a live preview; all editing happens in the sidebar.
 | Link items | On by default: each card links to its item, picture and description included. Off, the titles are plain text |
 | References | The picked items, in order, in the content browser's list. **Select** opens the browser: Shift-click or Ctrl-click picks several at once. Drag an item to reorder it, its × removes it |
 | Block width | The editor's width control |
-| Background | A background colour, if the site offers a palette. The editor lists **None** first, then the palette from its `block_style_fields` record |
+| Theme | A theme, if the site offers some. The editor lists **None** first, then the themes from its `block_style_fields` record |
 
 Rules worth knowing:
 
@@ -136,7 +136,7 @@ Rules worth knowing:
 - The stylesheet stretches the title link over its card, so a click on the
   picture or the description follows it too. The link's name stays the
   title.
-- Block width and background classes are added by the host on a wrapper
+- Block width and theme are added by the host on a wrapper
   around this markup, as for every Plone block.
 
 ## Templates
