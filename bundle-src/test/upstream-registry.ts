@@ -1,7 +1,7 @@
 /**
  * An Aurora-shaped registry, and nothing more: Aurora's own five installers
  * at the versions the host pins, with none of the Blicca wrapper's
- * additions (the `backgroundColor` style field, the substituted
+ * additions (the `theme` style field, the substituted
  * `object_browser`). A field that only works because Blicca registered
  * something fails here rather than in Aurora proper.
  */

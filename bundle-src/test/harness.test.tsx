@@ -34,7 +34,7 @@ describe('the fixture is Aurora', () => {
   it('registers cmsui’s own widgets and no Blicca substitution', () => {
     expect(aurora.getWidget('object_browser')).toBe(UpstreamObjectBrowserWidget);
     expect((aurora as any).widgets.default).toBe(UpstreamTextWidget);
-    expect(aurora.getUtility({ type: 'styleFieldDefinition', name: 'backgroundColor' }).method).toBeUndefined();
+    expect(aurora.getUtility({ type: 'styleFieldDefinition', name: 'theme' }).method).toBeUndefined();
   });
 });
 

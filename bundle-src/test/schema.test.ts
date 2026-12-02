@@ -8,7 +8,7 @@ describe('the sidebar schema', () => {
   afterEach(() => {
     (config as any).registerUtility({
       type: 'styleFieldDefinition',
-      name: 'backgroundColor',
+      name: 'theme',
       method: () => [],
     });
   });
@@ -78,24 +78,24 @@ describe('the sidebar schema', () => {
     expect(references.widget in REFERENCELIST_WIDGETS).toBe(true);
   });
 
-  it('keeps blockWidth a style field and offers no background where the host has none', () => {
+  it('keeps blockWidth a style field and offers no theme where the host has none', () => {
     const width = schema.properties.blockWidth as any;
     expect(width.widget).toBe('width');
     expect(width.styleField).toBe(true);
     expect(width.default).toBe('default');
-    expect('backgroundColor' in schema.properties).toBe(false);
+    expect('theme' in schema.properties).toBe(false);
   });
 
-  it('leaves the background choices and default to the editor', () => {
+  it('leaves the theme choices and default to the editor', () => {
     (config as any).registerUtility({
       type: 'styleFieldDefinition',
-      name: 'backgroundColor',
+      name: 'theme',
       method: () => [{ name: 'primary', label: 'Primary', style: {} }],
     });
-    const background = ReferenceListSchema().properties.backgroundColor as any;
-    expect(background.styleField).toBe(true);
-    expect(background.choices).toBeUndefined();
-    expect(background.default).toBeUndefined();
-    expect(background.widget).toBeUndefined();
+    const theme = ReferenceListSchema().properties.theme as any;
+    expect(theme.styleField).toBe(true);
+    expect(theme.choices).toBeUndefined();
+    expect(theme.default).toBeUndefined();
+    expect(theme.widget).toBeUndefined();
   });
 });

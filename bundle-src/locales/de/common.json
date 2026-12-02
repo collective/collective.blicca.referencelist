@@ -13,7 +13,7 @@
       "references": "Verweise",
       "references_hint": "Die aufzulistenden Inhalte, in dieser Reihenfolge.",
       "block_width": "Blockbreite",
-      "background": "Hintergrund"
+      "theme": "Theme"
     },
     "choice": {
       "variation_default": "Standard",

@@ -13,7 +13,7 @@
       "references": "References",
       "references_hint": "The content to list, in this order.",
       "block_width": "Block width",
-      "background": "Background"
+      "theme": "Theme"
     },
     "choice": {
       "variation_default": "Default",

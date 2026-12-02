@@ -2,6 +2,12 @@
 
 ## 1.0.0a9 (unreleased)
 
+- The block's background style field is now `theme`, the name the editor gives
+  it (`block_style_fields` entry `theme`, stored as `theme`, rendered as
+  `data-style-theme`). The sidebar label reads "Theme". Requires
+  `plone.blicca.auroraeditor` with upgrade step 1014, which moves stored
+  values on every page; the block needs no migration of its own.
+
 - The Background choices, with None first, and their default now come from the
   editor and its `block_style_fields` registry record; the block declares
   only the field. Requires a `plone.blicca.auroraeditor` with that record.

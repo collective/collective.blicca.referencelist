@@ -18,11 +18,11 @@ afterEach(() => {
   withPalette([]);
 });
 
-/** The host's `backgroundColor` palette; an empty one leaves the field out. */
+/** The host's `theme` palette; an empty one leaves the field out. */
 const withPalette = (palette: Array<{ name: string; label: string; style: object }>) =>
   (config as any).registerUtility({
     type: 'styleFieldDefinition',
-    name: 'backgroundColor',
+    name: 'theme',
     method: () => palette,
   });
 
