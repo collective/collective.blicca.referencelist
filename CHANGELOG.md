@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0a10 (unreleased)
+
+
+- Nothing changed yet.
+
+
 ## 1.0.0a9 (2026-12-03)
 
 - The block's background style field is now `theme`, the name the editor gives
