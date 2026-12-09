@@ -158,8 +158,7 @@ run(
   await expectShown(page, [1, 2, 4, 5, 6, 3].map(title), 'one more added');
 
   // -- 5. reorder: the last to the top ------------------------------------------
-  // Last on purpose: stock plone.staticresources' picker reports its old
-  // order on the next add; the mockup fork fixes it.
+  // Until https://github.com/plone/mockup/pull/1670 ships in plone.staticresources, adding an item can reset the order.
   const row = (n) => page.locator(`${WIDGET} .selected-item[data-uuid="${uids[title(n)]}"]`);
   await row(3).dragTo(row(1), { targetPosition: { x: 20, y: 5 } });
   await expectShown(page, [3, 1, 2, 4, 5, 6].map(title), 'the last dragged to the top');
