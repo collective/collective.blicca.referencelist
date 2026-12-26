@@ -91,7 +91,7 @@ class TestVariantFromTheSiteRegistry:
         assert image["width"] == 1600
         assert image["src"].startswith("/plone/pic/@@images/image/")
         assert re.search(r"/plone/pic/@@images/image/\w+ \d+w", image["srcset"])
-        assert image["sizes"] == "(min-width: 940px) 940px, 100vw"
+        assert image["sizes"] == "auto, (min-width: 940px) 940px, 100vw"
         # The AVIF twin mirrors what plone.namedfile itself puts in front of a
         # picture's sources: present exactly when the site's namedfile offers it.
         name = variant_for({"blockWidth": "default"}, "summary", self.variants)

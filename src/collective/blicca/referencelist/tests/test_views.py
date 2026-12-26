@@ -137,11 +137,12 @@ class TestAnatomy(RenderTestCase):
             variation="summary", blockWidth="layout", references=self.refs(self.news)
         )
         grid = self.render(variation="grid", blockWidth="layout", references=self.refs(self.news))
-        assert 'sizes="(min-width: 1440px) 1440px, 100vw"' in summary
-        assert (
-            'sizes="(min-width: 1440px) 458px, (min-width: 60rem) 33vw, '
+        assert 'sizes="auto, (min-width: 1440px) 1440px, 100vw"' in summary
+        sizes = (
+            'sizes="auto, (min-width: 1440px) 458px, (min-width: 60rem) 33vw, '
             '(min-width: 34rem) 50vw, 100vw"'
-        ) in grid
+        )
+        assert grid.count(sizes) == grid.count("srcset=") > 0
 
     def test_unknown_variation_renders_as_default(self):
         markup = self.render(variation="cards", references=self.refs(self.page))

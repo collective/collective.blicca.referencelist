@@ -3,7 +3,8 @@
 ## 1.0.0a10 (unreleased)
 
 
-- Nothing changed yet.
+- Summary and grid cards let the browser select an image scale for the actual
+  card width, including in narrow columns and on phones.
 
 
 ## 1.0.0a9 (2026-12-03)
