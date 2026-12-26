@@ -35,8 +35,9 @@ block package for Aurora, `@plone-collective/aurora-referencelist-block`, see
 - **Headline and heading levels** as on the listing block: an optional
   headline as `h2` or `h3`, item titles one level below it.
 - **Responsive pictures.** The card picture is served through the site's
-  picture variants with `srcset`, `sizes` and an AVIF alternative, sized
-  for the block's width, or for one column of it on the grid.
+  picture variants with `srcset` and an AVIF alternative. `sizes="auto, …"`
+  uses the rendered card width, falling back to the block width or one
+  column of the grid.
 - **Templates and item templates per variation.** A theme replaces the
   list template, the item template, or a content type's card for one
   variation or for all of them by registering a named view. See

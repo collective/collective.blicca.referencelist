@@ -59,7 +59,7 @@ def rendered_width(data, variation=None):
 
 
 def sizes(data, variation=None):
-    """The ``sizes`` attribute for the card picture."""
+    """Fallback slot width for browsers without automatic sizing."""
     variation = variation or variation_of(data)
     cap = container_width(data)
     if variation != "grid":
@@ -122,5 +122,5 @@ def responsive_image(source, data, variation=None):
         src=picture.find("img")["src"],
         srcset=", ".join(ladder["srcset"].split(",\n")),
         avif_srcset=", ".join(avif["srcset"].split(",\n")) if avif else None,
-        sizes=sizes(data, variation),
+        sizes=f"auto, {sizes(data, variation)}",
     )

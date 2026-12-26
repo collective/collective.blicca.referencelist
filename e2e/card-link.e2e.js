@@ -6,7 +6,7 @@
  *
  * Run: uv run --frozen --extra test invoke e2e -s card-link
  */
-const { BASE, api, fail, login, remove, run } = require('@blicca/aurora-e2e/smoke-helpers');
+const { BASE, api, check, fail, login, remove, run } = require('@blicca/aurora-e2e/smoke-helpers');
 const { PNG_B64 } = require('./support');
 
 const FOLDER_ID = 'referencelist-e2e-card-link';
@@ -92,7 +92,15 @@ run(
     });
 
     await login(page);
+    await page.setViewportSize({ width: 430, height: 900 });
     await page.goto(`${BASE}/${FOLDER_ID}/${PAGE_ID}`, { waitUntil: 'load' });
+    const slot = await page.locator('.referencelist picture img').first().evaluate(async (img) => {
+      await img.decode();
+      return { width: img.offsetWidth, src: img.currentSrc };
+    });
+    check(slot.width > 0 && slot.width <= 400 && /\/preview(?:\.avif)?$/.test(slot.src),
+      `a ${slot.width}px card should load the 400px preview, got ${slot.src}`);
+    await page.setViewportSize({ width: 1400, height: 900 });
     // Plone links an Image from a listing to its /view page.
     const imagePath = `${new URL(image['@id']).pathname}/view`;
 
