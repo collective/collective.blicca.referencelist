@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0a10 (unreleased)
+## 1.0.0a10 (2026-12-27)
 
 
 - Summary and grid cards let the browser select an image scale for the actual
