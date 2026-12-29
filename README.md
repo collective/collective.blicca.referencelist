@@ -18,6 +18,16 @@ block package for Aurora, `@plone-collective/aurora-referencelist-block`, see
 [Using the block in Aurora](#using-the-block-in-aurora). The block's
 `@type` is `plone-collective.referencelist`.
 
+## Screenshots
+
+The three variations on a page:
+
+![Reference lists in the Grid, Summary and Default variation](https://raw.githubusercontent.com/collective/collective.blicca.referencelist/main/docs/screenshots/variations.png)
+
+The block in the editor, with the picked items in the sidebar:
+
+![A reference list on the editor canvas and its settings with three picked items in the sidebar](https://raw.githubusercontent.com/collective/collective.blicca.referencelist/main/docs/screenshots/editor.png)
+
 ## Features
 
 - **Hand-picked references.** Any number of items, kept in the site's own
