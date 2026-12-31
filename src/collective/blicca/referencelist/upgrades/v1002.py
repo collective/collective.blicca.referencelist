@@ -9,8 +9,7 @@ from zope.component import getUtility
 logger = logging.getLogger(__name__)
 
 RECORD = (
-    "plone.blicca.auroraeditor.blockaddons/"
-    "collective.blicca.referencelist.referencelist.block_api"
+    "plone.blicca.auroraeditor.blockaddons/collective.blicca.referencelist.referencelist.block_api"
 )
 
 
